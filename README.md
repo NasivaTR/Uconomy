@@ -1,24 +1,24 @@
-# 💰 Uconomy
+# Uconomy
 
 **Fast MySQL economy with cached balances, safe transfers and role salaries.**
 
 ![RocketMod](https://img.shields.io/badge/RocketMod-LDM-2563eb?style=for-the-badge) [![Release](https://img.shields.io/github/v/release/NasivaTR/Uconomy?style=for-the-badge&color=16a34a)](https://github.com/NasivaTR/Uconomy/releases/latest) [![License](https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge)](https://github.com/NasivaTR/Uconomy/blob/main/LICENSE)
 
-[**⬇️ Download**](https://github.com/NasivaTR/Uconomy/releases/latest) · [OpenMod version](https://github.com/NasivaTR/Uconomy.OpenMod)
+[**Download**](https://github.com/NasivaTR/Uconomy/releases/latest) · [OpenMod version](https://github.com/NasivaTR/Uconomy.OpenMod)
 
-## ✨ Features
+## Features
 
 - Pooled async MySQL with an in-memory balance cache.
 - Atomic transfers that can never go negative.
 - Batched salaries by role and optional experience sync.
 
-## ⚡ Setup
+## Setup
 
 1. Download the zip from [Releases](https://github.com/NasivaTR/Uconomy/releases/latest).
 2. Copy `Uconomy.dll` to `U3DS/Servers/<Server>/Rocket/Plugins/`. Copy the `Libraries/` folder into `Rocket/Libraries/`.
 3. Restart the server, edit the files in `Plugins/Uconomy/`, then run `/rocket reload Uconomy`.
 
-## 🎮 Commands
+## Commands
 
 | Command | Permission | What it does |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ Permission example:
 <Permission Cooldown="0">uconomy.setmoney</Permission>
 ```
 
-## ⚙️ Configuration
+## Configuration
 
 `Uconomy.configuration.xml`
 
@@ -99,7 +99,7 @@ Permission example:
 </UconomyConfiguration>
 ```
 
-## 💬 Translations
+## Translations
 
 `Uconomy.en.translation.xml`
 
@@ -126,11 +126,11 @@ Permission example:
 </Translations>
 ```
 
-## 📌 Good to Know
+## Good to Know
 
 - Needs a reachable MySQL or MariaDB server. The table is created automatically.
 
-## 🤝 Support & Contact
+## Support & Contact
 
 Discord: `nasiva` · [Report an issue](https://github.com/NasivaTR/Uconomy/issues)
 
