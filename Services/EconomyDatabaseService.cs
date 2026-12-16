@@ -49,28 +49,48 @@ namespace Uconomy.Services
 
         public async Task InitializeSchemaAsync()
         {
-            try
-            {
-                string sql = $@"
-                    CREATE TABLE IF NOT EXISTS `{_tableName}` (
-                        `steam_id` BIGINT UNSIGNED NOT NULL,
-                        `balance` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
-                        `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-                        PRIMARY KEY (`steam_id`)
-                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
+            string sql = $@"
+                CREATE TABLE IF NOT EXISTS `{_tableName}` (
+                    `steam_id` BIGINT UNSIGNED NOT NULL,
+                    `balance` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+                    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                    PRIMARY KEY (`steam_id`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
 
-                using var conn = new MySqlConnection(_connectionString);
-                await conn.OpenAsync(_shutdownCts.Token).ConfigureAwait(false);
-                using var cmd = new MySqlCommand(sql, conn);
-                await cmd.ExecuteNonQueryAsync(_shutdownCts.Token).ConfigureAwait(false);
-                IsSchemaReady = true;
-            }
-            catch (OperationCanceledException)
+            CancellationToken token = _shutdownCts.Token;
+            bool logged = false;
+            while (!token.IsCancellationRequested)
             {
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError($"[Uconomy] MySQL initialization failed: {ex.Message}");
+                try
+                {
+                    using var conn = new MySqlConnection(_connectionString);
+                    await conn.OpenAsync(token).ConfigureAwait(false);
+                    using var cmd = new MySqlCommand(sql, conn);
+                    await cmd.ExecuteNonQueryAsync(token).ConfigureAwait(false);
+                    IsSchemaReady = true;
+                    return;
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    if (!logged)
+                    {
+                        logged = true;
+                        Logger.LogError($"[Uconomy] MySQL initialization failed, retrying every 10 seconds: {ex.Message}");
+                    }
+                }
+
+                try
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(10), token).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
             }
         }
 

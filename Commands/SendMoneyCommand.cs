@@ -58,7 +58,7 @@ namespace Uconomy.Commands
                 return;
             }
 
-            if (!decimal.TryParse(command[1], NumberStyles.Number, CultureInfo.InvariantCulture, out decimal amount) || amount <= 0m)
+            if (!decimal.TryParse(command[1], NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite, CultureInfo.InvariantCulture, out decimal amount) || decimal.Round(amount, 2) <= 0m)
             {
                 plugin.SendRichMessage(caller, "invalid_amount");
                 return;

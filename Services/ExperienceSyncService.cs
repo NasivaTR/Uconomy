@@ -85,7 +85,7 @@ namespace Uconomy.Services
             var steamIds = new List<ulong>();
             foreach (SteamPlayer client in Provider.clients)
             {
-                if (client?.playerID != null)
+                if (client?.playerID is not null) // SteamPlayerID.operator== throws on null
                 {
                     steamIds.Add(client.playerID.steamID.m_SteamID);
                 }
@@ -165,7 +165,7 @@ namespace Uconomy.Services
         {
             try
             {
-                if (skills?.player?.channel?.owner?.playerID == null || _plugin.Database == null)
+                if (skills?.player?.channel?.owner?.playerID is null || _plugin.Database == null)
                 {
                     return;
                 }

@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>Uconomy</AssemblyName>
     <RootNamespace>Uconomy</RootNamespace>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Description>Async MySQL-backed economy plugin for Unturned RocketMod with connection pooling, in-memory caching, atomic transfers, and batched salary payouts.</Description>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
   </PropertyGroup>
